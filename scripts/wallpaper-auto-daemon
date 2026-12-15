@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+PID_FILE="$HOME/.config/mango/wallpaper-auto.pid"
+SLEEP_PID=""
+
+cleanup() {
+    trap - TERM INT
+
+    if [[ -n "$SLEEP_PID" ]]; then
+        kill "$SLEEP_PID" 2>/dev/null || true
+        wait "$SLEEP_PID" 2>/dev/null || true
+    fi
+
+    rm -f "$PID_FILE"
+    exit 0
+}
+
+trap cleanup TERM INT
+
+while true; do
+    sleep 900 &
+    SLEEP_PID=$!
+
+    wait "$SLEEP_PID"
+    SLEEP_PID=""
+
+    "$HOME/.local/bin/wallpaper-random"
+done

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+THEME="$HOME/.config/rofi/themes/nothing.rasi"
+
+powered=$(bluetoothctl show | awk '/Powered:/ {print $2}')
+
+if [ "$powered" = "yes" ]; then
+    power_action="󰂲  Turn Bluetooth OFF"
+else
+    power_action="󰂯  Turn Bluetooth ON"
+fi
+
+choice=$(printf '%s\n' \
+    "$power_action" \
+    "󰂱  Connect a paired device" \
+    "󰂲  Disconnect a device" \
+    "󰒓  Bluetooth settings" |
+    rofi -dmenu -i -p "Bluetooth" -theme "$THEME") || exit 0
+
+case "$choice" in
+    *"Turn Bluetooth ON"*)
+        bluetoothctl power on
+        notify-send "Bluetooth" "Bluetooth enabled"
+        ;;
+    *"Turn Bluetooth OFF"*)
+        bluetoothctl power off
+        notify-send "Bluetooth" "Bluetooth disabled"
+        ;;
+    *"Connect a paired device"*)
+        device=$(bluetoothctl devices Paired |
+            sed 's/^Device //' |
+            rofi -dmenu -i -p "Connect device" -theme "$THEME") || exit 0
+
+        mac=$(printf '%s' "$device" | awk '{print $1}')
+        [ -n "$mac" ] && bluetoothctl connect "$mac"
+        ;;
+    *"Disconnect a device"*)
+        device=$(bluetoothctl devices Connected |
+            sed 's/^Device //' |
+            rofi -dmenu -i -p "Disconnect device" -theme "$THEME") || exit 0
+
+        mac=$(printf '%s' "$device" | awk '{print $1}')
+        [ -n "$mac" ] && bluetoothctl disconnect "$mac"
+        ;;
+    *"Bluetooth settings"*)
+        blueman-manager 2>/dev/null || notify-send "Bluetooth" "No graphical Bluetooth manager is installed."
+        ;;
+esac

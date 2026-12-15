@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+CHOICE=$(printf '%s\n' \
+    "Lock Screen" \
+    "Log Out" \
+    "Suspend" \
+    "Restart" \
+    "Shut Down" \
+    "Cancel" |
+    rofi -dmenu -i -p "Power Menu")
+
+confirm_action() {
+    local action="$1"
+
+    printf '%s\n' "Yes" "No" |
+        rofi -dmenu -i -p "Confirm $action?"
+}
+
+case "$CHOICE" in
+    "Lock Screen")
+        gtklock
+        ;;
+    "Log Out")
+        if [[ -n "$XDG_SESSION_ID" ]] &&
+           [[ "$(confirm_action 'Log Out')" == "Yes" ]]; then
+            loginctl terminate-session "$XDG_SESSION_ID"
+        fi
+        ;;
+    "Suspend")
+        systemctl suspend
+        ;;
+    "Restart")
+        if [[ "$(confirm_action 'Restart')" == "Yes" ]]; then
+            systemctl reboot
+        fi
+        ;;
+    "Shut Down")
+        if [[ "$(confirm_action 'Shut Down')" == "Yes" ]]; then
+            systemctl poweroff
+        fi
+        ;;
+esac

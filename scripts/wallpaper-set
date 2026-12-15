@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+WALLPAPER="$1"
+STATE_FILE="$HOME/.config/mango/current-wallpaper"
+
+if [[ ! -f "$WALLPAPER" ]]; then
+    notify-send -u critical "Wallpaper" "Wallpaper file not found."
+    exit 1
+fi
+
+pkill -x swaybg 2>/dev/null
+swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
+
+printf '%s\n' "$WALLPAPER" > "$STATE_FILE"
+notify-send -u low "Nothing Wallpaper" "$(basename "$WALLPAPER")"

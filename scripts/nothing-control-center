@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+
+APP="$HOME/.local/share/nothing-control-center/app/main.py"
+APP_ID="com.nothing.ControlCenter"
+RIGHT_GAP=20
+TOP_GAP=20
+APP_PID=""
+
+get_client() {
+    mmsg get all-clients 2>/dev/null | python3 -c '
+import sys, json
+try:
+    for c in json.load(sys.stdin).get("clients", []):
+        if c.get("appid") == "com.nothing.ControlCenter":
+            print(c["id"], c["x"], c["y"], c["width"], c["height"])
+            break
+except Exception:
+    pass
+'
+}
+
+get_resolution() {
+    wlr-randr | python3 -c '
+import sys, re
+m = re.search(r"(\d+)x(\d+)\s+px.*\bcurrent\b", sys.stdin.read())
+if m:
+    print(m.group(1), m.group(2))
+'
+}
+
+# Launch only if the window does not already exist.
+CLIENT="$(get_client)"
+
+# If already open, close the existing Control Center.
+if [[ -n "$CLIENT" ]]; then
+    read -r ID X Y WIDTH HEIGHT <<< "$CLIENT"
+    mmsg dispatch killclient "client,$ID"
+    exit 0
+fi
+
+# Otherwise launch a new instance.
+if [[ -z "$CLIENT" ]]; then
+    python3 "$APP" &
+    APP_PID=$!
+fi
+
+# Wait for the window to appear.
+for i in $(seq 1 100); do
+    CLIENT="$(get_client)"
+    [[ -n "$CLIENT" ]] && break
+    sleep 0.15
+done
+
+if [[ -z "$CLIENT" ]]; then
+    echo "ERROR: Control Center window was not detected."
+    exit 1
+fi
+
+# Allow GTK and MangoWC a short initial placement interval.
+sleep 0.2
+
+read -r SCREEN_WIDTH SCREEN_HEIGHT <<< "$(get_resolution)"
+
+if [[ -z "$SCREEN_WIDTH" ]]; then
+    echo "ERROR: Could not detect display resolution."
+    exit 1
+fi
+
+# Recheck and correct the position several times.
+for attempt in $(seq 1 12); do
+    CLIENT="$(get_client)"
+
+    if [[ -z "$CLIENT" ]]; then
+        echo "ERROR: Control Center window disappeared."
+        exit 1
+    fi
+
+    read -r ID X Y WIDTH HEIGHT <<< "$CLIENT"
+
+    TARGET_X=$((SCREEN_WIDTH - WIDTH - RIGHT_GAP))
+    TARGET_Y=$TOP_GAP
+
+    DX=$((TARGET_X - X))
+    DY=$((TARGET_Y - Y))
+
+    if (( DX == 0 && DY == 0 )); then
+        echo "Control Center position verified: $X,$Y"
+        break
+    fi
+
+    mmsg dispatch "movewin,$(printf '%+d' "$DX"),$(printf '%+d' "$DY")" "client,$ID" >/dev/null
+    sleep 0.3
+done
+
+# Final verification
+CLIENT="$(get_client)"
+if [[ -n "$CLIENT" ]]; then
+    read -r ID X Y WIDTH HEIGHT <<< "$CLIENT"
+    echo "Final Control Center geometry: ${WIDTH}x${HEIGHT} at ${X},${Y}"
+fi
+
+# Keep the launcher alive only when it started the application.
+if [[ -n "$APP_PID" ]]; then
+    wait "$APP_PID"
+fi

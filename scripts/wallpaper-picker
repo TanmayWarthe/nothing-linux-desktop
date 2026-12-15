@@ -1,0 +1,36 @@
+#!/bin/bash
+
+WALLPAPER_DIR="$HOME/Pictures/WALLPAPERS"
+STATE_FILE="$HOME/.config/mango/current-wallpaper"
+
+mkdir -p "$(dirname "$STATE_FILE")"
+
+# Find wallpapers
+WALLPAPERS=$(find "$WALLPAPER_DIR" -type f \
+    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+    | sort)
+
+# Exit if no wallpapers found
+[ -z "$WALLPAPERS" ] && exit 1
+
+# Show wallpaper names in Rofi
+SELECTED=$(printf '%s\n' "$WALLPAPERS" | while read -r file; do
+    basename "$file"
+done | rofi -dmenu -i -p "Wallpaper")
+
+# Exit if nothing selected
+[ -z "$SELECTED" ] && exit 0
+
+# Get full path
+WALLPAPER=$(find "$WALLPAPER_DIR" -type f -name "$SELECTED" | head -n 1)
+
+[ -z "$WALLPAPER" ] && exit 1
+
+# Stop previous swaybg
+pkill swaybg 2>/dev/null
+
+# Set new wallpaper
+swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
+
+# Save selected wallpaper
+printf '%s\n' "$WALLPAPER" > "$STATE_FILE"

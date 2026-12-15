@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+last=""
+
+mmsg watch focusing-client | while IFS= read -r line; do
+    appid=$(jq -r '.appid // empty' <<< "$line")
+    title=$(jq -r '.title // empty' <<< "$line")
+
+    case "$appid" in
+        kitty) name="Terminal" ;;
+        google-chrome) name="Google Chrome" ;;
+        com.microsoft.VSCode) name="Visual Studio Code" ;;
+        org.mozilla.firefox) name="Firefox" ;;
+        *) name="${title:-Desktop}" ;;
+    esac
+
+    if [[ "$name" != "$last" ]]; then
+        name="${name^^}"
+        last="$name"
+        jq -cn --arg text "$name" \
+            '{text: $text, tooltip: $text}'
+    fi
+done

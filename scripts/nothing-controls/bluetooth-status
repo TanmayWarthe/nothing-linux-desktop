@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+if bluetoothctl show | grep -q "Powered: yes"; then
+    if bluetoothctl devices Connected | grep -q "^Device"; then
+        printf '{"text":"󰂱","tooltip":"Bluetooth: Connected","class":"connected"}\n'
+    else
+        printf '{"text":"󰂯","tooltip":"Bluetooth: On","class":"on"}\n'
+    fi
+else
+    printf '{"text":"󰂲","tooltip":"Bluetooth: Off","class":"off"}\n'
+fi

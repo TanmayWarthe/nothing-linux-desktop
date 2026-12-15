@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+WALLPAPER_DIR="$HOME/Pictures/WALLPAPERS"
+
+mapfile -d '' WALLPAPERS < <(
+    find "$WALLPAPER_DIR" -type f \
+    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+    -print0
+)
+
+if [[ ${#WALLPAPERS[@]} -eq 0 ]]; then
+    notify-send -u critical "Wallpaper" "No wallpapers found."
+    exit 1
+fi
+
+CURRENT=$(cat "$HOME/.config/mango/current-wallpaper" 2>/dev/null || true)
+
+if [[ ${#WALLPAPERS[@]} -gt 1 ]]; then
+    mapfile -t CANDIDATES < <(
+        printf '%s\n' "${WALLPAPERS[@]}" | grep -Fxv -- "$CURRENT"
+    )
+else
+    CANDIDATES=("${WALLPAPERS[@]}")
+fi
+
+SELECTED=$(printf '%s\n' "${CANDIDATES[@]}" | shuf -n 1)
+
+"$HOME/.local/bin/wallpaper-set" "$SELECTED"

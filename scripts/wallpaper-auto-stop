@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+PID_FILE="$HOME/.config/mango/wallpaper-auto.pid"
+
+if [[ ! -f "$PID_FILE" ]]; then
+    notify-send "Nothing Wallpaper" "Auto rotation is already stopped."
+    exit 0
+fi
+
+PID=$(cat "$PID_FILE")
+
+if [[ "$PID" =~ ^[0-9]+$ ]] && kill -0 "$PID" 2>/dev/null; then
+    kill -TERM "$PID"
+
+    for ((i=0; i<30; i++)); do
+        kill -0 "$PID" 2>/dev/null || break
+        sleep 0.1
+    done
+
+    if kill -0 "$PID" 2>/dev/null; then
+        kill -KILL "$PID" 2>/dev/null
+    fi
+fi
+
+rm -f "$PID_FILE"
+notify-send "Nothing Wallpaper" "Auto rotation stopped."

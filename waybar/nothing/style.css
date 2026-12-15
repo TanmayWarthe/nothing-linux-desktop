@@ -1,0 +1,329 @@
+* {
+    font-family: "Doto", "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #eeeeee;
+}
+
+tooltip {
+    background: #111111;
+    color: #f2f2f2;
+    border: 1px solid #333333;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #f2f2f2;
+    padding: 5px;
+}
+
+/* Floating module capsules */
+#workspaces,
+#custom-desktop,
+#clock,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px 3px;
+    padding: 0 12px;
+}
+
+/* Workspace capsule */
+#workspaces {
+    padding: 0 7px;
+}
+
+#workspaces button {
+    min-width: 22px;
+    min-height: 27px;
+    padding: 0 4px;
+    margin: 2px 1px;
+    color: #888888;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+#workspaces button.active {
+    color: #111111;
+    background: #d8d8e5;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: #303038;
+}
+
+#workspaces button.active:hover {
+    color: #111111;
+    background: #d8d8e5;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #e53935;
+}
+
+/* Desktop capsule */
+#custom-desktop {
+    padding: 0 15px;
+}
+
+/* Center clock */
+#clock {
+    padding: 0 17px;
+}
+
+/* Right-side controls */
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    padding: 0 12px;
+}
+
+#network.disconnected {
+    color: #e05252;
+}
+
+#pulseaudio.muted {
+    color: #777777;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #eeeeee;
+}
+
+#battery.warning {
+    color: #e8b04b;
+}
+
+#battery.critical {
+    color: #e05252;
+}
+
+#tray {
+    padding: 0 9px;
+}
+
+/* Bluetooth capsule */
+#custom-bluetooth {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px 3px;
+    padding: 0 13px;
+    font-size: 15px;
+}
+
+/* Slightly larger status icons */
+#network,
+#pulseaudio,
+#backlight,
+#battery {
+    font-size: 12px;
+    padding: 0 13px;
+}
+
+/* Bluetooth status colours */
+#custom-bluetooth.connected {
+    color: #eeeeee;
+}
+
+#custom-bluetooth.on {
+    color: #eeeeee;
+}
+
+#custom-bluetooth.off {
+    color: #888888;
+}
+
+/* Smooth hover appearance */
+#custom-bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background: rgba(43, 43, 49, 0.98);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ===== NOTHING DOT-MATRIX V2 ===== */
+
+/* Global typography */
+* {
+    font-family: "Doto", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Workspace numbers */
+#workspaces button {
+    font-family: "Doto", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 23px;
+}
+
+/* Desktop and clock */
+#custom-desktop,
+#clock {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Status modules */
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-bluetooth {
+    font-size: 13px;
+    font-weight: 700;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+/* Bluetooth capsule */
+#custom-bluetooth {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px;
+}
+
+/* Active workspace */
+#workspaces button.active {
+    background: #dedee8;
+    color: #17171b;
+}
+
+/* Hover */
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#custom-bluetooth:hover {
+    background: rgba(48, 48, 55, 0.98);
+}
+
+
+/* ===== NOTHING x DOTO HYBRID FINAL ===== */
+
+/* Primary font: Nerd Font for reliable symbols */
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Doto typography: workspace numbers and clock */
+#workspaces button,
+#clock {
+    font-family: "Doto", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Keep labels and status information readable */
+#custom-desktop,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-bluetooth,
+#tray {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Consistent floating capsules */
+#custom-bluetooth {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px;
+    padding: 0 13px;
+    font-size: 15px;
+}
+
+/* Slightly prominent status symbols */
+#network,
+#pulseaudio,
+#backlight,
+#battery {
+    padding: 0 13px;
+}
+
+/* Bluetooth states */
+#custom-bluetooth.connected,
+#custom-bluetooth.on {
+    color: #eeeeee;
+}
+
+#custom-bluetooth.off {
+    color: #888888;
+}
+
+/* Active workspace */
+#workspaces button.active {
+    color: #17171b;
+    background: #dedee8;
+}
+
+/* Subtle hover feedback */
+#custom-bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background: rgba(43, 43, 49, 0.98);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Active application - Nothing capsule */
+#custom-active-app {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px;
+    padding: 0 15px;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Active application - Nothing capsule */
+#custom-active-app {
+    background: rgba(17, 17, 20, 0.96);
+    color: #eeeeee;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    margin: 3px;
+    padding: 0 15px;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 800;
+}
+

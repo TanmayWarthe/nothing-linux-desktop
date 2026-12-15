@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+
+import calendar
+import datetime
+import os
+import subprocess
+
+calendar.setfirstweekday(calendar.SUNDAY)
+
+today = datetime.date.today()
+year, month = today.year, today.month
+theme = os.path.expanduser("~/.config/rofi/nothing/calendar.rasi")
+
+while True:
+    weeks = calendar.monthcalendar(year, month)
+
+    # Header + six calendar weeks + navigation row
+    matrix = [
+        ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+    ]
+
+    for week in weeks:
+        row = []
+        for day in week:
+            if not day:
+                row.append("·")
+            elif (year, month) == (today.year, today.month) and day == today.day:
+                row.append(f'<span background="#e53935" foreground="#ffffff"> {day} </span>')
+            else:
+                row.append(str(day))
+        matrix.append(row)
+
+    while len(matrix) < 7:
+        matrix.append(["·"] * 7)
+
+    matrix.append(["‹ PREV", "·", "·", "·", "·", "·", "NEXT ›"])
+
+    # Rofi fills columns vertically, so transpose the input
+    entries = [
+        matrix[row][col]
+        for col in range(7)
+        for row in range(8)
+    ]
+
+    result = subprocess.run(
+        [
+            "rofi", "-dmenu",
+            "-i",
+            "-no-custom",
+            "-markup-rows",
+            "-p", f"{calendar.month_name[month].upper()} {year}",
+            "-theme", theme,
+            "-location", "2",
+            "-yoffset", "48",
+            "-columns", "7",
+            "-lines", "8",
+        ],
+        input="\n".join(entries) + "\n",
+        text=True,
+        capture_output=True,
+    )
+
+    choice = result.stdout.strip()
+
+    if result.returncode != 0 or not choice:
+        break
+
+    if choice == "‹ PREV":
+        month -= 1
+        if month == 0:
+            month, year = 12, year - 1
+    elif choice == "NEXT ›":
+        month += 1
+        if month == 13:
+            month, year = 1, year + 1
+    elif choice.isdigit():
+        break

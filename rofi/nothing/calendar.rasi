@@ -1,0 +1,63 @@
+* {
+    background: #09090b;
+    foreground: #eeeeee;
+    selected: #e53935;
+    selected-foreground: #ffffff;
+    border-color: #38383e;
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    width: 520px;
+    background-color: @background;
+    border: 1px solid;
+    border-color: @border-color;
+    border-radius: 3px;
+    padding: 12px;
+}
+
+mainbox {
+    background-color: @background;
+    children: [ "inputbar", "listview" ];
+    spacing: 8px;
+}
+
+inputbar {
+    background-color: @background;
+    text-color: @foreground;
+    padding: 7px;
+    children: [ "prompt" ];
+}
+
+prompt {
+    background-color: @background;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}
+
+listview {
+    columns: 7;
+    lines: 8;
+    fixed-height: true;
+    fixed-columns: true;
+    spacing: 3px;
+    background-color: @background;
+}
+
+element {
+    padding: 7px 3px;
+    background-color: @background;
+    text-color: @foreground;
+    border-radius: 2px;
+}
+
+element selected {
+    background-color: #29292e;
+    text-color: #eeeeee;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    horizontal-align: 0.5;
+}

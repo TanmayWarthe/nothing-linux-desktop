@@ -1,0 +1,97 @@
+/* ======================================
+   NOTHING OS — ROFI APPLICATION LAUNCHER
+   ====================================== */
+
+* {
+    bg:          #0B0B0B;
+    bg-alt:      #171717;
+    surface:     #202020;
+    border:      #303030;
+    red:         #E53935;
+    fg:          #F2F2F2;
+    muted:       #858585;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "JetBrains Mono 11";
+}
+
+window {
+    width: 620px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 16px;
+    background-color: @bg;
+    padding: 20px;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    background-color: @bg;
+    spacing: 16px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border;
+    border-radius: 10px;
+    padding: 13px;
+    spacing: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @red;
+    background-color: transparent;
+}
+
+entry {
+    text-color: @fg;
+    background-color: transparent;
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+    cursor: text;
+}
+
+listview {
+    columns: 1;
+    lines: 6;
+    fixed-height: true;
+    spacing: 5px;
+    background-color: transparent;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @fg;
+    spacing: 12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @surface;
+    text-color: @fg;
+    border: 1px;
+    border-color: @red;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    text-color: inherit;
+    background-color: transparent;
+    vertical-align: 0.5;
+}

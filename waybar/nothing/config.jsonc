@@ -1,0 +1,99 @@
+{
+    "layer": "top",
+    "position": "top",
+    "on-sigusr1": "hide",
+    "on-sigusr2": "show",
+    "height": 39,
+    "modules-left": [
+        "ext/workspaces",
+        "custom/active-app"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "custom/bluetooth",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "tray"
+    ],
+    "clock": {
+        "format": "{:%a, %b %d  %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y}",
+        "on-click": "~/.local/bin/nothing-controls/calendar"
+    },
+    "ext/workspaces": {
+        "format": "{id}",
+        "ignore-hidden": false,
+        "on-click": "activate",
+        "on-click-right": "deactivate",
+        "sort-by-id": true,
+        "active-only": false
+    },
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀  {ipaddr}",
+        "format-disconnected": "󰤭  Offline",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "~/.local/bin/nothing-controls/wifi"
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "󰃞  {percent}%",
+        "on-scroll-up": "brightnessctl -d intel_backlight set +5%",
+        "on-scroll-down": "brightnessctl -d intel_backlight set 5%-"
+    },
+    "battery": {
+        "bat": "BAT1",
+        "adapter": "ACAD",
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "margin-top": 9,
+    "margin-left": 24,
+    "margin-right": 24,
+    "spacing": 7,
+    "custom/bluetooth": {
+        "exec": "~/.local/bin/nothing-controls/bluetooth-status",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "~/.local/bin/nothing-controls/bluetooth"
+    },
+    "custom/active-app": {
+        "exec": "~/.local/bin/nothing-active-app",
+        "return-type": "json"
+    }
+}
